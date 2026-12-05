@@ -324,6 +324,10 @@ The following options in the ``gravity`` section of ``galaxy.yml`` can be used t
       # This is an advanced option that is only needed when proxying to remote interactive tool container that cannot be reached through the local network.
       # reverse_proxy: false
 
+      # Galaxy URL for the "Back to Galaxy" link on the page gx-it-proxy shows when an Interactive Tool isn't running.
+      # Use the URL users open Galaxy at. The proxy never requests it. Needs gx-it-proxy 0.3.0 or later.
+      # galaxy_link:
+
       # umask under which service should be executed
       # umask:
 

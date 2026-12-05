@@ -416,11 +416,13 @@ class GalaxyGxItProxyService(Service):
         "forward_port": "--forwardPort {settings[forward_port]}",
         "reverse_proxy": "--reverseProxy",
         "proxy_path_prefix": "--proxyPathPrefix {settings[proxy_path_prefix]}",
+        "galaxy_link": "--galaxyLink {settings[galaxy_link]}",
     }
     _command_template = "{virtualenv_bin}npx @galaxyproject/gx-it-proxy@{settings[version]} --ip {settings[ip]} --port {settings[port]}" \
                         " --sessions {settings[sessions]} {command_arguments[verbose]}" \
                         " {command_arguments[forward_ip]} {command_arguments[forward_port]}" \
-                        " {command_arguments[reverse_proxy]} {command_arguments[proxy_path_prefix]}"
+                        " {command_arguments[reverse_proxy]} {command_arguments[proxy_path_prefix]}" \
+                        " {command_arguments[galaxy_link]}"
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)

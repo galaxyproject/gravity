@@ -281,6 +281,11 @@ This is an advanced option that is only needed when proxying to remote interacti
 Rewrite location blocks with proxy port.
 This is an advanced option that is only needed when proxying to remote interactive tool container that cannot be reached through the local network.
 """)] = False
+    galaxy_link: Annotated[str | None, Field(
+        description="""
+Galaxy URL for the "Back to Galaxy" link on the page gx-it-proxy shows when an Interactive Tool isn't running.
+Use the URL users open Galaxy at. The proxy never requests it. Needs gx-it-proxy 0.3.0 or later.
+""")] = None
     umask: Annotated[str | None, Field(description="umask under which service should be executed")] = None
     start_timeout: Annotated[int, Field(description="Value of supervisor startsecs, systemd TimeoutStartSec")] = 10
     stop_timeout: Annotated[int, Field(description="Value of supervisor stopwaitsecs, systemd TimeoutStopSec")] = 10
