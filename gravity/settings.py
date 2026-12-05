@@ -22,7 +22,7 @@ from pydantic_settings import (
 from gravity.util import is_root
 
 DEFAULT_INSTANCE_NAME = "_default_"
-GX_IT_PROXY_MIN_VERSION = "0.0.6"
+GX_IT_PROXY_MIN_VERSION = "0.3.0"
 
 
 def none_to_default(cls, value: Any) -> Any:
@@ -284,7 +284,8 @@ This is an advanced option that is only needed when proxying to remote interacti
     galaxy_link: Annotated[str | None, Field(
         description="""
 Galaxy URL for the "Back to Galaxy" link on the page gx-it-proxy shows when an Interactive Tool isn't running.
-Use the URL users open Galaxy at. The proxy never requests it. Needs gx-it-proxy 0.3.0 or later.
+Defaults to ``instance_access_url`` in the ``galaxy:`` section, if that is set and ``version`` is left at its default.
+The proxy never requests it. Needs gx-it-proxy 0.3.0 or later.
 """)] = None
     umask: Annotated[str | None, Field(description="umask under which service should be executed")] = None
     start_timeout: Annotated[int, Field(description="Value of supervisor startsecs, systemd TimeoutStartSec")] = 10

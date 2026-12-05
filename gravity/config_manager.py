@@ -38,6 +38,7 @@ OPTIONAL_APP_KEYS = (
     "interactivetools_base_path",
     "interactivetools_prefix",
     "galaxy_url_prefix",
+    "instance_access_url",
 )
 
 

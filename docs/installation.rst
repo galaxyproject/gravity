@@ -296,7 +296,7 @@ The following options in the ``gravity`` section of ``galaxy.yml`` can be used t
       # enable: false
 
       # gx-it-proxy version
-      # version: '>=0.0.6'
+      # version: '>=0.3.0'
 
       # Public-facing IP of the proxy
       # ip: localhost
@@ -325,7 +325,8 @@ The following options in the ``gravity`` section of ``galaxy.yml`` can be used t
       # reverse_proxy: false
 
       # Galaxy URL for the "Back to Galaxy" link on the page gx-it-proxy shows when an Interactive Tool isn't running.
-      # Use the URL users open Galaxy at. The proxy never requests it. Needs gx-it-proxy 0.3.0 or later.
+      # Defaults to ``instance_access_url`` in the ``galaxy:`` section, if that is set and ``version`` is left at its default.
+      # The proxy never requests it. Needs gx-it-proxy 0.3.0 or later.
       # galaxy_link:
 
       # umask under which service should be executed

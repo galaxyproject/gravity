@@ -34,6 +34,7 @@ from pydantic import (
 import gravity.io
 from gravity.settings import (
     AppServer,
+    GX_IT_PROXY_MIN_VERSION,
     ProcessManager,
     ServiceCommandStyle,
 )
@@ -436,6 +437,9 @@ class GalaxyGxItProxyService(Service):
         it_base_path = "/" + f"/{it_base_path.strip('/')}/".lstrip("/")
         it_prefix = self.config.app_config.get("interactivetools_prefix", "interactivetool")
         self.settings["proxy_path_prefix"] = f"{it_base_path}{it_prefix}/ep"
+        # gx-it-proxy before 0.3.0 rejects --galaxyLink, so a pinned version only gets it when galaxy_link is set
+        if not self.settings["galaxy_link"] and self.settings["version"] == f">={GX_IT_PROXY_MIN_VERSION}":
+            self.settings["galaxy_link"] = self.config.app_config.get("instance_access_url")
 
     @field_validator("settings", mode="after")
     def _validate_settings(cls, value: dict[str, Any], info: ValidationInfo) -> dict[str, Any]:

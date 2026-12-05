@@ -373,12 +373,40 @@ def test_gxit_galaxy_link(default_config_manager: "ConfigManager", galaxy_yml, g
     state_dir = default_config_manager.state_dir
     assert state_dir is not None
     gxit_config["gravity"]["gx_it_proxy"]["galaxy_link"] = "https://galaxy.example.org/"
+    gxit_config["galaxy"]["instance_access_url"] = "https://usegalaxy.example.org"
     galaxy_yml.write(json.dumps(gxit_config))
     default_config_manager.load_config_file(str(galaxy_yml))
     with process_manager.process_manager(config_manager=default_config_manager) as pm:
         pm.update()
         gxit_config_path = service_conf_path(state_dir, process_manager_name, 'gx-it-proxy')
         assert '--galaxyLink https://galaxy.example.org/' in gxit_config_path.read_text()
+
+
+@pytest.mark.parametrize('process_manager_name', ['supervisor', 'systemd'])
+def test_gxit_galaxy_link_from_instance_access_url(default_config_manager: "ConfigManager", galaxy_yml, gxit_config, process_manager_name: str) -> None:
+    state_dir = default_config_manager.state_dir
+    assert state_dir is not None
+    gxit_config["galaxy"]["instance_access_url"] = "https://usegalaxy.example.org"
+    galaxy_yml.write(json.dumps(gxit_config))
+    default_config_manager.load_config_file(str(galaxy_yml))
+    with process_manager.process_manager(config_manager=default_config_manager) as pm:
+        pm.update()
+        gxit_config_path = service_conf_path(state_dir, process_manager_name, 'gx-it-proxy')
+        assert '--galaxyLink https://usegalaxy.example.org' in gxit_config_path.read_text()
+
+
+@pytest.mark.parametrize('process_manager_name', ['supervisor', 'systemd'])
+def test_gxit_pinned_version_ignores_instance_access_url(default_config_manager: "ConfigManager", galaxy_yml, gxit_config, process_manager_name: str) -> None:
+    state_dir = default_config_manager.state_dir
+    assert state_dir is not None
+    gxit_config["galaxy"]["instance_access_url"] = "https://usegalaxy.example.org"
+    gxit_config["gravity"]["gx_it_proxy"]["version"] = "0.2.3"
+    galaxy_yml.write(json.dumps(gxit_config))
+    default_config_manager.load_config_file(str(galaxy_yml))
+    with process_manager.process_manager(config_manager=default_config_manager) as pm:
+        pm.update()
+        gxit_config_path = service_conf_path(state_dir, process_manager_name, 'gx-it-proxy')
+        assert '--galaxyLink' not in gxit_config_path.read_text()
 
 
 @pytest.mark.parametrize('process_manager_name', ['supervisor', 'systemd'])
