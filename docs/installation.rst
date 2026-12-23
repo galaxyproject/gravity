@@ -388,6 +388,13 @@ The following options in the ``gravity`` section of ``galaxy.yml`` can be used t
       # You can find a list of available hooks at https://github.com/tus/tusd/blob/master/docs/hooks.md#list-of-available-hooks.
       # hooks_enabled_events: pre-create
 
+      # Comma-separated list of client request headers that tusd forwards to the hooks endpoint (value of tusd
+      # -hooks-http-forward-headers option).
+      #
+      # Galaxy uses these headers to authenticate the upload: ``X-Api-Key`` for API keys, ``Cookie`` for browser sessions
+      # and ``Authorization`` for OIDC bearer tokens.
+      # hooks_http_forward_headers: X-Api-Key,Cookie,Authorization
+
       # Extra arguments to pass to tusd command line.
       # extra_args:
 

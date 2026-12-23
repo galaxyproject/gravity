@@ -450,7 +450,7 @@ class GalaxyTUSDService(Service):
     _command_template = "{settings[tusd_path]} -host={settings[host]} -port={settings[port]}" \
                         " -upload-dir={settings[upload_dir]}" \
                         " -hooks-http={settings[hooks_http]}" \
-                        " -hooks-http-forward-headers=X-Api-Key,Cookie {settings[extra_args]}" \
+                        " -hooks-http-forward-headers={settings[hooks_http_forward_headers]} {settings[extra_args]}" \
                         " -hooks-enabled-events {settings[hooks_enabled_events]}"
 
     @field_validator("settings", mode="after")

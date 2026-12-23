@@ -95,6 +95,13 @@ without the Galaxy web process being available.
 
 You can find a list of available hooks at https://github.com/tus/tusd/blob/master/docs/hooks.md#list-of-available-hooks.
 """)] = "pre-create"
+    hooks_http_forward_headers: Annotated[str, Field(description="""
+Comma-separated list of client request headers that tusd forwards to the hooks endpoint (value of tusd
+-hooks-http-forward-headers option).
+
+Galaxy uses these headers to authenticate the upload: ``X-Api-Key`` for API keys, ``Cookie`` for browser sessions
+and ``Authorization`` for OIDC bearer tokens.
+""")] = "X-Api-Key,Cookie,Authorization"
     extra_args: Annotated[str, Field(description="Extra arguments to pass to tusd command line.")] = ""
     umask: Annotated[str | None, Field(description="umask under which service should be executed")] = None
     start_timeout: Annotated[int, Field(description="Value of supervisor startsecs, systemd TimeoutStartSec")] = 10
@@ -116,6 +123,12 @@ configuration, if set. Ignored if ``process_manager`` is ``supervisor``.
 Extra environment variables and their values to set when running the service. A dictionary where keys are the variable
 names.
 """)] = {}
+
+    # tusd splits this list on commas without trimming, so " Cookie" would silently never match
+    @field_validator("hooks_http_forward_headers", mode="after")
+    @classmethod
+    def _normalize_forward_headers(cls, value: str) -> str:
+        return ",".join(h.strip() for h in value.split(",") if h.strip())
 
 
 class CelerySettings(BaseModel):
