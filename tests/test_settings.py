@@ -29,6 +29,19 @@ def test_defaults_loaded():
     assert settings.tusd.upload_dir == ""
 
 
+def test_tusd_forward_headers_default():
+    assert TusdSettings(upload_dir="/tmp").hooks_http_forward_headers == "X-Api-Key,Cookie,Authorization"
+
+
+def test_tusd_forward_headers_normalized():
+    settings = TusdSettings(upload_dir="/tmp", hooks_http_forward_headers=" X-Api-Key, Cookie ,,authorization, ")
+    assert settings.hooks_http_forward_headers == "X-Api-Key,Cookie,authorization"
+
+
+def test_tusd_forward_headers_empty():
+    assert TusdSettings(upload_dir="/tmp", hooks_http_forward_headers="").hooks_http_forward_headers == ""
+
+
 def test_defaults_override_constructor():
     settings = Settings(gunicorn=GunicornSettings(bind="localhost:8081"))
     assert isinstance(settings.gunicorn, GunicornSettings)

@@ -377,7 +377,22 @@ def test_tusd_process(default_config_manager: "ConfigManager", galaxy_yml, tusd_
         pm.update()
         tusd_config_path = service_conf_path(state_dir, process_manager_name, 'tusd')
         assert tusd_config_path.exists()
-        assert "tusd -host" in tusd_config_path.read_text()
+        tusd_conf = tusd_config_path.read_text()
+        assert "tusd -host" in tusd_conf
+        assert "-hooks-http-forward-headers=X-Api-Key,Cookie,Authorization " in tusd_conf
+
+
+@pytest.mark.parametrize('process_manager_name', ['supervisor', 'systemd'])
+def test_tusd_forward_headers(default_config_manager: "ConfigManager", galaxy_yml, tusd_config, process_manager_name: str) -> None:
+    state_dir = default_config_manager.state_dir
+    assert state_dir is not None
+    tusd_config["gravity"]["tusd"]["hooks_http_forward_headers"] = "X-Api-Key,Cookie"
+    galaxy_yml.write(json.dumps(tusd_config))
+    default_config_manager.load_config_file(str(galaxy_yml))
+    with process_manager.process_manager(config_manager=default_config_manager) as pm:
+        pm.update()
+        tusd_config_path = service_conf_path(state_dir, process_manager_name, 'tusd')
+        assert "-hooks-http-forward-headers=X-Api-Key,Cookie " in tusd_config_path.read_text()
 
 
 @pytest.mark.parametrize('process_manager_name', ['supervisor', 'systemd'])
